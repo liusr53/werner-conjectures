@@ -1,0 +1,27 @@
+\documentclass{article}\usepackage[margin=1in]{geometry}\usepackage{amsmath,amssymb,amsthm,hyperref}\title{A Necessary Inequality for Seven-Qutrit Codes Correcting Two Erasures}\author{Author names to be supplied}\date{\today}\newtheorem{theorem}{Theorem}\begin{document}\maketitle
+\begin{abstract}We prove a machine-checkable rational necessary condition on the local-swap distribution of any two-dimensional seven-qutrit code correcting two known erasures, and exclude one exact negative-energy profile. This finite-length result does not resolve the general Werner-state distillability conjecture.
+\end{abstract}
+\section{Setup}Let $U:\mathbb C^2\to(\mathbb C^3)^{\otimes7}$ be an isometry, $P=UU^\dagger$, and $\rho=P/2$. Assume $U^\dagger O_SU=c(O_S)I_2$ for every operator supported on any $|S|\le2$ sites. For the local swap $F_i$ on two copies of site $i$, let $p_j$ be the probability of exactly $j$ antisymmetric outcomes when measuring all $F_i$ on $\rho^{\otimes2}$. 
+Thus $p_j\ge0$, $\sum_jp_j=1$, and $E_7=\sum_j(-3)^jp_j$.
+\section{Main result}
+\begin{theorem}\label{main}Every such code obeys
+\[105p_7\le3p_1+9p_3+5p_5.\]
+\end{theorem}
+\begin{proof}[Proof with exact certificate]
+Choose a site and condition on an antisymmetric outcome in the two-copy code state. Diagonalize the one-site reduced state and write$U|x\rangle=\sum_a\sqrt{\lambda_a}|a\rangle U_a|x\rangle$, where $U_a^\dagger U_b=\delta_{ab}I_2$. For each nonzero branch $a<b$, define $V|0,x\rangle=U_a|x\rangle$ and $V|1,x\rangle=U_b|x\rangle$. The branch on the remaining six sites is proportional to $(V\otimes V)(|s_G\rangle\otimes|s_L\rangle)$, where $|s\rangle=(|01\rangle-|10\rangle)/\sqrt2$. The two-site Knill--Laflamme condition gives $V^\dagger D_jV=C_j\otimes I_L$ for every one-site operator $D_j$ on the remaining sites. Hence $L$ is decoupled from each such site.
+For two copies of this normalized Choi vector, write $Q_{abj}$ for the probability that the gauge and logical reference swaps have antisymmetric indicators $a,b$ and that $j$ of the six physical swaps are antisymmetric. Put $q_j=16Q_{11j}$. Orthogonal Weyl expansion gives the squared correlation norms\[H_{uvk}=\sum_{a,b,j}Q_{abj}(-3)^{au+bv}[z^k](1+2z)^{6-j}(1-4z)^j.\]
+The exact certificate in \texttt{verify\_projector\_odd\_cut.py} expresses the target odd-fiber functional as a rational linear combination of twelve squared-correlation coordinates and two sector probabilities. Its coefficient signs are nonnegative except on coordinates forced to vanish by the reference marginal or decoupling. This proves $15q_6\le3q_0+3q_2+q_4$.
+Now average over the marked site. Let $S=p_1+3p_3+5p_5+7p_7$. For $S>0$,$(q_0,q_2,q_4,q_6)=(p_1,3p_3,5p_5,7p_7)/S$.
+Substitution and clearing $S$ gives the displayed theorem; if $S=0$ it is immediate. All coefficient identities and signs are checked over the rationals by the supplied Python script.
+\end{proof}
+\section{Excluded profile}
+For $p^\star=(37,28,48,1,9,2,2,1)/128$, one has $E_7=-1$, but
+$105p^\star_7-3p^\star_1-9p^\star_3-5p^\star_5=1/64>0$.
+Thus this profile cannot come from a code in Theorem~\ref{main}.
+A second independently verified certificate in the supplement gives the additional necessary condition
+\[108171p_7\le2483p_1+12645p_3+12415p_5.\]
+For the displayed profile, its exact violation is $293/32$ before normalization. Neither inequality is sufficient for physical realizability.
+\section{Scope and reproducibility}
+The condition is necessary only. It does not establish nonnegativity of $E_7$ for all two-erasure codes, and does not settle arbitrary-copy Werner distillability. The supplementary archive contains the standard-library exact verifier. The proof still requires external review of the Choi-branch derivation and the Weyl expansion, in addition to checking the certificate.
+\begin{thebibliography}{9}\bibitem{Dur} W. D\"ur, J. I. Cirac, M. Lewenstein, and D. Bru{\ss}, Distillability and partial transposition in bipartite systems, Phys. Rev. A 61, 062313 (2000), \href{https://doi.org/10.1103/PhysRevA.61.062313}{doi:10.1103/PhysRevA.61.062313}.\bibitem{KL} E. Knill and R. Laflamme, A theory of quantum error-correcting codes, Phys. Rev. A 55, 900 (1997), \href{https://doi.org/10.1103/PhysRevA.55.900}{doi:10.1103/PhysRevA.55.900}.
+\end{thebibliography}\end{document}
